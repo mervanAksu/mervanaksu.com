@@ -19,7 +19,7 @@ export const projects: { name: string; stack: string; url?: string; status?: Sta
   { name: 'SIEM Homelab', stack: 'Wazuh · Sysmon · Atomic Red Team', status: 'planned' },
   {
     name: 'QT-Defect-Inspector',
-    stack: 'C++ · Qt · camera monitoring and defect detection',
+    stack: 'C++17 · Qt 6 · OpenCV — real-time camera monitoring and fabric defect detection',
     url: 'https://github.com/mervanAksu',
   },
 ];
@@ -33,10 +33,10 @@ export const learning: { title: string; detail: string; status: 'now' | 'next' }
 export const experience = [
   {
     role: 'Professional Services Intern',
-    company: 'Aktek Bilişim',
+    company: 'Aktek Bilişim (Akkök Group)',
     period: 'Aug – Sep 2026',
     summary:
-      'Worked on the server maintenance side: daily backup operations, the technologies used to take and verify backups, and how disaster recovery scenarios are planned.',
+      'Took part in daily backup operations with Veeam, helped prepare and review disaster recovery steps for business continuity, and allocated data center storage to business units in a VMware environment.',
   },
 ];
 
