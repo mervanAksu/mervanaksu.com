@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found" gridBackground>
+  <section class="container nf">
+    <p class="mono accent">HTTP 404 · alert: resource_not_found</p>
+    <h1>Nothing to investigate here.</h1>
+    <p class="muted">The page you are looking for does not exist or was moved.</p>
+    <a href="/" class="home">← Back to home</a>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-top: 120px; padding-bottom: 160px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); margin: 16px 0; }
+  .home { display: inline-block; margin-top: 16px; color: var(--accent); }
+</style>

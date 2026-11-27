@@ -1,0 +1,29 @@
+---
+import { profile } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <span>© {year} {profile.name}</span>
+    <span class="links">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={profile.github} rel="me">GitHub</a>
+      <a href={profile.linkedin} rel="me">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    padding: 28px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .inner { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+  .links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--heading); }
+</style>

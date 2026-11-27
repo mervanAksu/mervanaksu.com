@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { coverage } from '../data/site';
+
+interface Props {
+  writeups: CollectionEntry<'writeups'>[];
+}
+
+const { writeups } = Astro.props;
+
+// A cell is lit when a write-up lists its technique or one of its
+// sub-techniques (T1110 also matches T1110.001, and vice versa).
+const matches = (cellId: string, postId: string) =>
+  cellId === postId || postId.startsWith(cellId + '.') || cellId.startsWith(postId + '.');
+
+const cells = coverage.map((cell) => {
+  const post = writeups.find((w) => w.data.attack.some((id) => matches(cell.id, id)));
+  return { ...cell, href: post ? `/writeups/${post.id}/` : undefined };
+});
+---
+
+<div class="card">
+  <div class="head">
+    <div>
+      <h2 class="section-title">ATT&amp;CK coverage</h2>
+      <p class="muted desc">Each lit cell links to a write-up where I detected or investigated that technique.</p>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><span class="swatch on"></span>Documented</span>
+      <span><span class="swatch off"></span>Next up</span>
+    </div>
+  </div>
+  <ul class="grid" role="list">
+    {cells.map((c) => (
+      <li>
+        {c.href ? (
+          <a class="cell on" href={c.href}>
+            <span class="tactic">{c.tactic}</span>
+            <span class="tech">{c.technique}</span>
+            <span class="sr-only">— documented ({c.id})</span>
+          </a>
+        ) : (
+          <div class="cell off">
+            <span class="tactic">{c.tactic}</span>
+            <span class="tech">{c.technique}</span>
+            <span class="sr-only">— not documented yet ({c.id})</span>
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .desc { margin: 6px 0 0; font-size: 14px; }
+  .legend { display: flex; gap: 20px; font-size: 13px; color: var(--muted); align-items: center; }
+  .legend > span { display: flex; gap: 8px; align-items: center; }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .swatch.on { background: var(--accent); }
+  .swatch.off { border: 1px dashed var(--dashed); }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    font-size: 14px;
+  }
+  .cell { display: block; height: 100%; padding: 14px; border-radius: 8px; }
+  .cell.on { background: var(--accent); color: var(--bg); }
+  .cell.on:hover { filter: brightness(1.1); }
+  .cell.off { border: 1px dashed var(--dashed); color: var(--text); }
+  .tactic { display: block; font-family: var(--font-mono); font-size: 12px; opacity: 0.8; }
+  .tech { display: block; font-weight: 600; margin-top: 6px; }
+</style>
