@@ -1,6 +1,6 @@
 # mervanaksu.com
 
-Personal site of Mervan Aksu — write-ups, projects and notes on security operations and software.
+Personal site of Mervan Aksu - write-ups, projects and notes on security operations and software.
 
 Built with [Astro](https://astro.build), hosted on Azure Static Web Apps, DNS on Cloudflare.
 
