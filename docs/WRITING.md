@@ -1,0 +1,40 @@
+# Working on the site
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # production build into dist/
+npm run preview    # serve the production build
+```
+
+Requires Node.js 22 (see `.nvmrc`).
+
+## Publishing a write-up
+
+1. Copy `src/content/writeups/_TEMPLATE.md` to a new file, e.g. `src/content/writeups/rdp-brute-force-homelab.md`.
+   The file name becomes the URL: `/writeups/rdp-brute-force-homelab/`.
+2. Fill in the front matter. `attack: [T1110]` lights up the matching cell on the home page's ATT&CK coverage map.
+3. Put images in `public/images/writeups/<post-name>/` and reference them as `/images/writeups/<post-name>/file.png`.
+4. Keep `draft: true` while writing. Drafts show up in `npm run dev`, never on the live site. Set `draft: false` to publish.
+5. Commit and push to `main`. GitHub Actions builds and deploys the site.
+6. On Medium, use **Import a story** with the post's URL so Medium sets the canonical link back to this site, then add the Medium link to the post's `medium:` field.
+
+Rules: no write-ups for active HTB machines or running CTFs, and blur IPs, emails and personal data in screenshots.
+
+## Updating the rest of the site
+
+| What | Where |
+| --- | --- |
+| Profile, projects, learning, experience, certifications | `src/data/site.ts` |
+| ATT&CK coverage map cells | `coverage` in `src/data/site.ts` |
+| CV | `public/cv.pdf` |
+| Security headers | `public/staticwebapp.config.json` |
+| security.txt (renew `Expires` yearly) | `public/.well-known/security.txt` |
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds the site on every push to `main` and uploads `dist/` to Azure Static Web Apps.
+It needs one repository secret: `AZURE_STATIC_WEB_APPS_API_TOKEN` (the deployment token from the Azure portal).
+Pull requests get a temporary preview environment that is removed when the PR is closed.
