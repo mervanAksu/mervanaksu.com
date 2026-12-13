@@ -24,7 +24,7 @@ const {
   type = 'website',
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} — Software developer`;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} - Software developer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
