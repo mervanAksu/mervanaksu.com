@@ -1,163 +1,248 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import Coverage from '../components/Coverage.astro';
-import ComingSoon from '../components/ComingSoon.astro';
-import { profile, projects, learning, experience, certifications } from '../data/site';
+import { profile, projects, moreProjects, learning, experience, certifications } from '../data/site';
 import { getWriteups, formatDate } from '../lib/writeups';
+
+import rovans from '../assets/projects/rovans.png';
+import defectInspector from '../assets/projects/defect-inspector.png';
+import finsight from '../assets/projects/finsight.png';
+import fuelAnn from '../assets/projects/fuel-ann.png';
+
+const images: Record<string, ImageMetadata> = {
+  rovans,
+  'defect-inspector': defectInspector,
+  finsight,
+  'fuel-ann': fuelAnn,
+};
 
 const writeups = await getWriteups();
 const latest = writeups.slice(0, 3);
-
-const certLabel = { planned: 'PLANNED', 'in-progress': 'IN PROGRESS', earned: 'EARNED' } as const;
+const plannedCerts = certifications.filter((c) => c.status !== 'earned');
 ---
 
 <Base gridBackground>
   <section class="container hero">
-    <p class="mono accent eyebrow">{profile.tagline}</p>
-    <h1>{profile.name}</h1>
+    <p class="mono eyebrow">{profile.role}</p>
+    <h1>{profile.headline}</h1>
     <p class="intro">{profile.intro}</p>
     <div class="actions">
-      <a class="btn" href={profile.github} rel="me">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
-        GitHub
-      </a>
-      <a class="btn" href={profile.linkedin} rel="me">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>
-        LinkedIn
-      </a>
-      <a class="btn" href={`mailto:${profile.email}`}>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
-        {profile.email}
-      </a>
+      <a class="btn primary" href="#projects">See projects</a>
+      <a class="btn" href={profile.github} rel="me">GitHub</a>
     </div>
+    <p class="mono now"><span class="dot" aria-hidden="true"></span>Currently learning: {profile.currently}</p>
   </section>
 
-  <section class="container section">
-    <Coverage writeups={writeups} />
-  </section>
-
-  <section class="container section two-col">
-    <div class="card">
-      <h2 class="section-title">Latest write-ups</h2>
-      {latest.length === 0 ? (
-        <ComingSoon />
-      ) : (
-        <>
-          {latest.map((w) => (
-            <a class="list-item" href={`/writeups/${w.id}/`}>
-              <div class="title">{w.data.title}</div>
-              <div class="meta mono accent">
-                {[...w.data.attack, formatDate(w.data.date)].join(' · ')}
-              </div>
-            </a>
-          ))}
-          <a class="more" href="/writeups/">All write-ups →</a>
-        </>
-      )}
+  <section class="container section" id="projects">
+    <div class="section-head">
+      <h2>Selected projects</h2>
+      <span class="mono count">{String(projects.length).padStart(2, '0')} / selected work</span>
     </div>
-    <div class="card" id="projects">
-      <h2 class="section-title">Projects</h2>
-      {projects.map((p) =>
-        p.url ? (
-          <a class="list-item" href={p.url}>
-            <div class="title">{p.name}</div>
-            <div class="meta">{p.stack}</div>
-          </a>
-        ) : (
-          <div class="list-item">
-            <div class="title">
-              {p.name}
-              {p.status === 'planned' && <span class="tag mono">PLANNED</span>}
+    <ul class="projects" role="list">
+      {projects.map((p) => (
+        <li>
+          <a class="project" href={p.url}>
+            <div class="thumb">
+              {images[p.image] ? (
+                <Image src={images[p.image]} alt={p.imageAlt} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 360px" />
+              ) : (
+                <img src={p.image} alt={p.imageAlt} width="640" height="360" loading="lazy" decoding="async" />
+              )}
+              <span class="status">{p.status}</span>
             </div>
-            <div class="meta">{p.stack}</div>
-          </div>
-        )
-      )}
-    </div>
-  </section>
+            <div class="body">
+              <h3>{p.name}</h3>
+              <p class="desc">{p.description}</p>
+              <p class="mono stack">{p.stack.join(' · ')}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
 
-  <section class="container section" id="learning">
-    <h2 class="big-title">Currently learning</h2>
-    <ul class="learning" role="list">
-      {learning.map((l) => (
-        <li class:list={['learn-card', { next: l.status === 'next' }]}>
-          <div class:list={['mono', 'status', l.status === 'now' ? 'accent' : 'muted']}>{l.status.toUpperCase()}</div>
-          <div class="learn-title">{l.title}</div>
-          <div class="muted learn-detail">{l.detail}</div>
+    <h3 class="sub">More projects</h3>
+    <ul class="more" role="list">
+      {moreProjects.map((p) => (
+        <li>
+          <a href={p.url}>
+            <span class="more-name">{p.name}</span>
+            <span class="muted more-desc">{p.description}</span>
+            <span class="mono more-stack">{p.stack}</span>
+          </a>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="container section two-col last" id="about">
-    <div class="card">
-      <h2 class="section-title">Experience</h2>
-      {experience.map((e) => (
-        <div class="exp">
-          <span class="dot" aria-hidden="true"></span>
-          <div>
-            <h3 class="exp-role">{e.role}</h3>
-            <div class="exp-company">{e.company}</div>
-            <div class="mono muted exp-period">{e.period}</div>
-            <p class="muted exp-summary">{e.summary}</p>
-          </div>
-        </div>
-      ))}
+  <section class="container section" id="about">
+    <div class="section-head">
+      <h2>Experience</h2>
     </div>
-    <div class="card">
-      <h2 class="section-title">Certifications</h2>
-      <ul class="certs" role="list">
-        {certifications.map((c) => (
+    {experience.map((e) => (
+      <article class="exp">
+        <div class="mono muted period">{e.period}</div>
+        <div>
+          <h3>{e.role} <span class="muted company">· {e.company}</span></h3>
+          <p class="muted">{e.summary}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="container section" id="learning">
+    <div class="section-head">
+      <h2>Currently learning</h2>
+      <a class="mono count link" href="/writeups/">Writing →</a>
+    </div>
+    <ul class="learning" role="list">
+      {learning.map((l) => (
+        <li class:list={['learn', { next: l.status === 'next' }]}>
+          <span class:list={['mono', 'tag', l.status === 'now' ? 'tag-now' : 'tag-next']}>{l.status === 'now' ? 'Now' : 'Next'}</span>
+          <span class="learn-title">{l.title}</span>
+          <span class="muted learn-detail">{l.detail}</span>
+        </li>
+      ))}
+    </ul>
+    {plannedCerts.length > 0 && (
+      <p class="muted certs">
+        <span class="mono">Certifications on the list:</span> {plannedCerts.map((c) => c.name).join(' · ')}
+      </p>
+    )}
+    {latest.length > 0 && (
+      <ul class="more writing" role="list">
+        {latest.map((w) => (
           <li>
-            {c.url ? <a href={c.url} class="cert-name">{c.name}</a> : <span class="cert-name">{c.name}</span>}
-            <span class:list={['mono', 'cert-status', c.status === 'planned' ? 'muted' : 'accent']}>{certLabel[c.status]}</span>
+            <a href={`/writeups/${w.id}/`}>
+              <span class="more-name">{w.data.title}</span>
+              <span class="mono more-stack">{formatDate(w.data.date)}</span>
+            </a>
           </li>
         ))}
       </ul>
+    )}
+  </section>
+
+  <section class="container section last" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p class="muted">Questions about a project, an idea to build, or an internship? Email is the fastest way.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a class="btn" href={profile.linkedin} rel="me">LinkedIn</a>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { padding-top: 72px; padding-bottom: 40px; }
-  .eyebrow { font-size: 14px; margin: 0 0 20px; }
-  .hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.05; letter-spacing: -1.5px; }
-  .intro { margin: 24px 0 0; font-size: 20px; color: var(--muted); max-width: 700px; }
+  .hero { padding-top: 88px; padding-bottom: 56px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.06; font-weight: 700; max-width: 780px; }
+  .intro { margin: 20px 0 0; font-size: 19px; color: var(--muted); max-width: 640px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .btn {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    min-height: 44px;
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 10px 18px;
-    background: var(--card);
-    font-size: 15px;
+    display: inline-flex; align-items: center; min-height: 46px;
+    border: 1px solid var(--border-strong); border-radius: 8px;
+    padding: 10px 20px; background: var(--card);
+    font-size: 16px; font-weight: 500; color: var(--heading);
   }
-  .btn:hover { border-color: var(--accent); }
-  .more { display: inline-block; margin-top: 12px; font-size: 15px; color: var(--accent); }
-  .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--border-strong); border-radius: 4px; padding: 1px 6px; margin-left: 10px; vertical-align: middle; }
-  .big-title { font-size: 28px; margin-bottom: 16px; }
+  .btn:hover { border-color: var(--accent); color: var(--heading); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #04121c; }
+  .btn.primary:hover { background: #7dd3fc; color: #04121c; }
+  .now { display: flex; gap: 10px; align-items: center; margin: 28px 0 0; font-size: 14px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none; }
+
+  .section { padding-top: 32px; padding-bottom: 48px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .section-head::after { content: ''; flex: 1; height: 1px; background: var(--border); align-self: center; }
+  .section-head h2 { font-size: 26px; white-space: nowrap; }
+  .count { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .count.link:hover { color: var(--accent); }
+
+  .projects {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+  }
+  .projects li { display: flex; }
+  .project {
+    display: flex; flex-direction: column; width: 100%;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .project:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: #07090d; border-bottom: 1px solid var(--border); overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .status {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 13px; font-weight: 500; color: var(--heading);
+    background: rgba(11, 15, 20, 0.85); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 3px 12px;
+  }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .body h3 { font-size: 19px; font-weight: 600; }
+  .desc { margin: 6px 0 14px; font-size: 15px; color: var(--muted); line-height: 1.55; flex: 1; }
+  .stack { margin: 0; font-size: 13px; color: var(--text); }
+
+  .sub { font-size: 17px; font-weight: 600; margin: 40px 0 8px; }
+  .more { list-style: none; margin: 0; padding: 0; }
+  .more a {
+    display: grid; grid-template-columns: 220px 1fr auto; gap: 16px; align-items: baseline;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .more li:last-child a { border-bottom: 0; }
+  .more a:hover .more-name { color: var(--accent); }
+  .more-name { font-weight: 600; color: var(--heading); }
+  .more-desc { font-size: 15px; }
+  .more-stack { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .writing { margin-top: 16px; }
+  .writing a { grid-template-columns: 1fr auto; }
+
+  .exp {
+    display: grid; grid-template-columns: 160px 1fr; gap: 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px;
+  }
+  .period { font-size: 13px; padding-top: 3px; }
+  .exp h3 { font-size: 18px; font-weight: 600; }
+  .company { font-weight: 400; }
+  .exp p { margin: 8px 0 0; font-size: 15px; }
+
   .learning {
     list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
   }
-  .learn-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-  .learn-card.next { border-style: dashed; border-color: var(--border-strong); }
-  .status { font-size: 12px; }
-  .learn-title { font-weight: 600; font-size: 17px; margin-top: 8px; color: var(--heading); }
-  .learn-detail { font-size: 14px; margin-top: 6px; }
+  .learn {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
+  }
+  .learn.next { border-style: dashed; background: transparent; }
+  .tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tag-now { color: var(--teal); }
+  .tag-next { color: var(--muted); }
+  .learn-title { font-weight: 600; color: var(--heading); }
+  .learn-detail { font-size: 14px; }
+  .certs { margin: 20px 0 0; font-size: 14px; }
+
+  .contact {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px;
+  }
+  .contact h2 { font-size: 26px; }
+  .contact p { margin: 8px 0 0; max-width: 460px; }
+  .contact .actions { margin-top: 0; }
   .last { padding-bottom: 96px; }
-  .exp { display: flex; gap: 16px; margin-top: 12px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-top: 8px; flex: none; }
-  .exp-role { font-family: var(--font-sans); font-size: 17px; font-weight: 600; }
-  .exp-company { font-size: 15px; margin-top: 2px; }
-  .exp-period { font-size: 13px; margin-top: 4px; }
-  .exp-summary { margin: 10px 0 0; font-size: 15px; }
-  .certs { list-style: none; margin: 0; padding: 0; }
-  .certs li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
-  .certs li:last-child { border-bottom: 0; }
-  .cert-name { font-weight: 600; color: var(--heading); }
-  .cert-status { font-size: 12px; white-space: nowrap; }
+
+  @media (max-width: 720px) {
+    .hero { padding-top: 56px; }
+    .more a { grid-template-columns: 1fr; gap: 2px; }
+    .exp { grid-template-columns: 1fr; gap: 6px; }
+    .section-head { flex-wrap: wrap; gap: 4px 12px; }
+    .section-head::after { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project { transition: none; }
+    .project:hover { transform: none; }
+  }
 </style>

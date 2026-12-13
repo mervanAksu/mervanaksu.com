@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ComingSoon from '../../components/ComingSoon.astro';
+import Coverage from '../../components/Coverage.astro';
 import { getWriteups, formatDate } from '../../lib/writeups';
 
 const writeups = await getWriteups();
@@ -10,6 +11,7 @@ const writeups = await getWriteups();
   <section class="container page">
     <h1>Write-ups</h1>
     <p class="muted lead">Investigations, homelab notes and detections — each one written up the way I would report it.</p>
+    <div class="coverage"><Coverage writeups={writeups} /></div>
     {writeups.length === 0 ? (
       <ComingSoon />
     ) : (
@@ -35,6 +37,7 @@ const writeups = await getWriteups();
 </Base>
 
 <style>
+  .coverage { margin-bottom: 32px; }
   .page { padding-top: 56px; padding-bottom: 96px; max-width: 900px; }
   h1 { font-size: 48px; letter-spacing: -1px; }
   .lead { font-size: 18px; margin: 12px 0 24px; }
