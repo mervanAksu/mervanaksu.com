@@ -30,11 +30,11 @@ Rules: no write-ups for active HTB machines or running CTFs, and blur IPs, email
 | Profile, projects, learning, experience, certifications | `src/data/site.ts` |
 | ATT&CK coverage map cells | `coverage` in `src/data/site.ts` |
 | CV | `public/cv.pdf` |
-| Security headers | `public/staticwebapp.config.json` |
+| Security headers | `public/_headers` (Cloudflare) and `wrangler.jsonc` |
 | security.txt (renew `Expires` yearly) | `public/.well-known/security.txt` |
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site on every push to `main` and uploads `dist/` to Azure Static Web Apps.
-It needs one repository secret: `AZURE_STATIC_WEB_APPS_API_TOKEN` (the deployment token from the Azure portal).
+`.github/workflows/deploy.yml` builds the site on every push to `main` and deploys `dist/` to Cloudflare Workers with `wrangler deploy`.
+It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (a token with the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`.
 Pull requests get a temporary preview environment that is removed when the PR is closed.

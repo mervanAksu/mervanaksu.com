@@ -10,8 +10,8 @@ The home page has an **ATT&CK coverage map**: every write-up tags the MITRE ATT&
 | --- | --- |
 | Framework | [Astro](https://astro.build), static output, zero client-side JavaScript |
 | Content | Markdown write-ups in an Astro content collection with a typed schema |
-| Hosting | Azure Static Web Apps (Free plan) |
-| CI/CD | GitHub Actions: build on every push to `main`, preview environments for pull requests |
+| Hosting | Cloudflare Workers static assets (Free plan) |
+| CI/CD | GitHub Actions: build on every pull request, deploy with Wrangler on every push to `main` |
 | DNS & email | Cloudflare DNS, Cloudflare Email Routing for `contact@mervanaksu.com` |
 
 ## Security
@@ -23,7 +23,7 @@ A personal site is a small attack surface, but it is also a good place to practi
 - **No third parties.** Fonts are self-hosted: no Google Fonts requests, no analytics, no cookies, no trackers.
 - **Email authentication.** SPF, DKIM and DMARC records protect the domain against spoofing.
 - **Disclosure contact** in [`/.well-known/security.txt`](https://mervanaksu.com/.well-known/security.txt) (RFC 9116).
-- **Secrets stay out of the repo.** The only credential, the Azure deployment token, lives in GitHub Actions secrets.
+- **Secrets stay out of the repo.** The only credential, a Cloudflare API token limited to deploying Workers, lives in GitHub Actions secrets.
 
 ## Project structure
 
@@ -34,7 +34,7 @@ src/
   components/         header, footer, coverage map
   pages/              home, write-up list, write-up page, 404
 public/
-  staticwebapp.config.json   security headers and routing for Azure
+  _headers                   security and cache headers for Cloudflare
   .well-known/security.txt
 docs/WRITING.md       how to run the site locally and publish a write-up
 ```
