@@ -17,6 +17,7 @@ const images: Record<string, ImageMetadata> = {
 };
 
 const plannedCerts = certifications.filter((c) => c.status !== 'earned');
+const certLabel = (c: (typeof certifications)[number]) => (c.status === 'in-progress' ? `${c.name} (in progress)` : c.name);
 ---
 
 <Base gridBackground>
@@ -93,8 +94,8 @@ const plannedCerts = certifications.filter((c) => c.status !== 'earned');
     </div>
     <ul class="learning" role="list">
       {learning.map((l) => (
-        <li class:list={['learn', { next: l.status === 'next' }]}>
-          <span class:list={['mono', 'tag', l.status === 'now' ? 'tag-now' : 'tag-next']}>{l.status === 'now' ? 'Now' : 'Next'}</span>
+        <li class:list={['learn', `learn-${l.status}`]}>
+          <span class:list={['mono', 'tag', `tag-${l.status}`]}>{{ now: 'Now', next: 'Next', done: 'Done' }[l.status]}</span>
           <span class="learn-title">{l.title}</span>
           <span class="muted learn-detail">{l.detail}</span>
         </li>
@@ -102,7 +103,7 @@ const plannedCerts = certifications.filter((c) => c.status !== 'earned');
     </ul>
     {plannedCerts.length > 0 && (
       <p class="muted certs">
-        <span class="mono">Certifications on the list:</span> {plannedCerts.map((c) => c.name).join(' · ')}
+        <span class="mono">Certifications on the list:</span> {plannedCerts.map(certLabel).join(' · ')}
       </p>
     )}
   </section>
@@ -198,10 +199,13 @@ const plannedCerts = certifications.filter((c) => c.status !== 'earned');
     display: flex; flex-direction: column; gap: 6px;
     background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
   }
-  .learn.next { border-style: dashed; background: transparent; }
+  .learn-next { border-style: dashed; background: transparent; }
+  .learn-done { background: transparent; }
+  .learn-done .learn-title { color: var(--muted); }
   .tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
   .tag-now { color: var(--teal); }
   .tag-next { color: var(--muted); }
+  .tag-done { color: var(--accent); }
   .learn-title { font-weight: 600; color: var(--heading); }
   .learn-detail { font-size: 14px; }
   .certs { margin: 20px 0 0; font-size: 14px; }

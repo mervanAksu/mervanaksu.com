@@ -8,7 +8,7 @@ export const profile = {
   headline: 'Software that works, is tested, and explains itself.',
   intro:
     'I take ideas all the way to something people can use — mobile apps, desktop tools, computer vision and AI projects.',
-  currently: 'networking & security operations',
+  currently: 'cybersecurity fundamentals with Cisco NetAcad',
   email: 'contact@mervanaksu.com',
   github: 'https://github.com/mervanAksu',
   linkedin: 'https://www.linkedin.com/in/mervan-aksu-9220831a3',
@@ -93,10 +93,11 @@ export const moreProjects: { name: string; description: string; stack: string; u
   { name: 'tarsau', description: 'Command-line archiver for text files with its own .sau format', stack: 'C', url: gh('TarSau') },
 ];
 
-export const learning: { title: string; detail: string; status: 'now' | 'next' }[] = [
-  { title: 'Networking fundamentals', detail: 'TCP/IP, DNS, HTTP and reading traffic in Wireshark', status: 'now' },
+export const learning: { title: string; detail: string; status: 'done' | 'now' | 'next' }[] = [
+  { title: 'Introduction to Cybersecurity', detail: 'Cisco NetAcad, first course of the Junior Cybersecurity Analyst path', status: 'now' },
   { title: 'Linux command line', detail: 'Working through OverTheWire Bandit', status: 'now' },
   { title: 'Windows event logs & SIEM', detail: 'Sysmon, Splunk and Wazuh', status: 'next' },
+  { title: 'Networking fundamentals', detail: 'TCP/IP, DNS, HTTP and reading traffic in Wireshark', status: 'done' },
 ];
 
 export const experience = [
@@ -111,7 +112,7 @@ export const experience = [
 
 export const certifications: { name: string; status: 'planned' | 'in-progress' | 'earned'; url?: string }[] = [
   { name: 'Fortinet Certified Fundamentals (FCF)', status: 'planned' },
-  { name: 'Cisco Junior Cybersecurity Analyst', status: 'planned' },
+  { name: 'Cisco Junior Cybersecurity Analyst Career Path', status: 'in-progress' },
   { name: 'Fortinet Certified Associate (FCA)', status: 'planned' },
 ];
 
