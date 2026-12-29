@@ -95,7 +95,6 @@ export const moreProjects: { name: string; description: string; stack: string; u
 
 export const learning: { title: string; detail: string; status: 'done' | 'now' | 'next' }[] = [
   { title: 'Introduction to Cybersecurity', detail: 'Cisco NetAcad, first course of the Junior Cybersecurity Analyst path', status: 'now' },
-  { title: 'Linux command line', detail: 'Working through OverTheWire Bandit', status: 'now' },
   { title: 'Windows event logs & SIEM', detail: 'Sysmon, Splunk and Wazuh', status: 'next' },
   { title: 'Networking fundamentals', detail: 'TCP/IP, DNS, HTTP and reading traffic in Wireshark', status: 'done' },
 ];
