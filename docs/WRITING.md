@@ -13,6 +13,10 @@ Requires Node.js 22 (see `.nvmrc`).
 
 ## Publishing a write-up
 
+> The write-ups section is switched off until the first post is ready. To turn it back on:
+> rename `src/pages/_writeups/` to `src/pages/writeups/`, put the "Writing" link back in
+> `src/components/Header.astro`, and delete the two `/writeups` lines in `public/_redirects`.
+
 1. Copy `src/content/writeups/_TEMPLATE.md` to a new file, e.g. `src/content/writeups/rdp-brute-force-homelab.md`.
    The file name becomes the URL: `/writeups/rdp-brute-force-homelab/`.
 2. Fill in the front matter. `attack: [T1110]` lights up the matching cell on the home page's ATT&CK coverage map.

@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import { profile, projects, moreProjects, learning, experience, certifications } from '../data/site';
-import { getWriteups, formatDate } from '../lib/writeups';
 
 import rovans from '../assets/projects/rovans.png';
 import defectInspector from '../assets/projects/defect-inspector.png';
@@ -17,8 +16,6 @@ const images: Record<string, ImageMetadata> = {
   'fuel-ann': fuelAnn,
 };
 
-const writeups = await getWriteups();
-const latest = writeups.slice(0, 3);
 const plannedCerts = certifications.filter((c) => c.status !== 'earned');
 ---
 
@@ -93,7 +90,6 @@ const plannedCerts = certifications.filter((c) => c.status !== 'earned');
   <section class="container section" id="learning">
     <div class="section-head">
       <h2>Currently learning</h2>
-      <a class="mono count link" href="/writeups/">Writing →</a>
     </div>
     <ul class="learning" role="list">
       {learning.map((l) => (
@@ -108,18 +104,6 @@ const plannedCerts = certifications.filter((c) => c.status !== 'earned');
       <p class="muted certs">
         <span class="mono">Certifications on the list:</span> {plannedCerts.map((c) => c.name).join(' · ')}
       </p>
-    )}
-    {latest.length > 0 && (
-      <ul class="more writing" role="list">
-        {latest.map((w) => (
-          <li>
-            <a href={`/writeups/${w.id}/`}>
-              <span class="more-name">{w.data.title}</span>
-              <span class="mono more-stack">{formatDate(w.data.date)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     )}
   </section>
 
@@ -160,7 +144,6 @@ const plannedCerts = certifications.filter((c) => c.status !== 'earned');
   .section-head::after { content: ''; flex: 1; height: 1px; background: var(--border); align-self: center; }
   .section-head h2 { font-size: 26px; white-space: nowrap; }
   .count { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .count.link:hover { color: var(--accent); }
 
   .projects {
     list-style: none; margin: 0; padding: 0;
@@ -197,8 +180,6 @@ const plannedCerts = certifications.filter((c) => c.status !== 'earned');
   .more-name { font-weight: 600; color: var(--heading); }
   .more-desc { font-size: 15px; }
   .more-stack { font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .writing { margin-top: 16px; }
-  .writing a { grid-template-columns: 1fr auto; }
 
   .exp {
     display: grid; grid-template-columns: 160px 1fr; gap: 16px;

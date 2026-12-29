@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [sitemap()],
   build: {
     // Keep every stylesheet as an external file so the strict CSP
-    // (style-src 'self') in public/staticwebapp.config.json works.
+    // (style-src 'self') in public/_headers works.
     inlineStylesheets: 'never',
   },
   markdown: {
